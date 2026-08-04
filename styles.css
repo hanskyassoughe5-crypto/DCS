@@ -1,0 +1,310 @@
+/* ============================================
+   La Culture Gabonaise — feuille de style commune
+   Palette inspirée du drapeau (vert / jaune / bleu)
+   et des matières locales (bois d'okoumé, tissage).
+   ============================================ */
+
+:root {
+  --vert-canopee: #145a32;
+  --vert-profond: #0d3d22;
+  --or-savane: #e8b923;
+  --bois-okoume: #b5651d;
+  --bleu-nuit: #1b3b5f;
+  --ivoire: #fbf6ec;
+  --charbon: #211d18;
+  --charbon-doux: #4a433a;
+
+  --police-affiche: "Fraunces", "Georgia", serif;
+  --police-texte: "Work Sans", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-texte);
+  background: var(--ivoire);
+  color: var(--charbon);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--police-affiche);
+  margin: 0 0 0.5em 0;
+  color: var(--vert-profond);
+}
+
+a {
+  color: var(--bois-okoume);
+  text-decoration: none;
+}
+
+a:hover, a:focus {
+  text-decoration: underline;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+/* --- Motif signature : chevrons inspirés des plaques
+   de cuivre géométriques des masques Bakota --- */
+.chevrons {
+  height: 14px;
+  width: 100%;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--or-savane) 0px,
+    var(--or-savane) 10px,
+    var(--bois-okoume) 10px,
+    var(--bois-okoume) 20px
+  );
+}
+
+/* --- En-tête / navigation (Flexbox) --- */
+header.site-header {
+  background: var(--vert-profond);
+  color: var(--ivoire);
+}
+
+.nav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 5%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.logo {
+  font-family: var(--police-affiche);
+  font-size: 1.5rem;
+  color: var(--or-savane);
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--ivoire);
+}
+
+nav.liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+}
+
+nav.liens a {
+  color: var(--ivoire);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+nav.liens a:hover,
+nav.liens a.actif {
+  border-bottom-color: var(--or-savane);
+  text-decoration: none;
+}
+
+/* --- Section Héro (Flexbox, s'inverse sur mobile) --- */
+.hero {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 5%;
+}
+
+.hero-texte {
+  flex: 1 1 380px;
+}
+
+.hero-texte h1 {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.hero-visuel {
+  flex: 1 1 260px;
+  display: flex;
+  justify-content: center;
+}
+
+.bouclier {
+  width: min(280px, 90%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--vert-canopee) 0deg 120deg,
+    var(--or-savane) 120deg 240deg,
+    var(--bleu-nuit) 240deg 360deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.bouclier span {
+  background: var(--ivoire);
+  border-radius: 50%;
+  width: 62%;
+  height: 62%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--police-affiche);
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--vert-profond);
+  padding: 0.5rem;
+}
+
+/* --- Grille de cartes (Flexbox) --- */
+.cartes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 5% 4rem;
+}
+
+.carte {
+  flex: 1 1 260px;
+  background: #fff;
+  border-top: 5px solid var(--or-savane);
+  border-radius: 6px;
+  padding: 1.8rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.carte h3 {
+  font-size: 1.25rem;
+}
+
+.carte a.suite {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--vert-canopee);
+}
+
+/* --- Sections de contenu générales --- */
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3.5rem 5%;
+}
+
+.section-alt {
+  background: #f3ecdb;
+}
+
+.duo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+.duo > * {
+  flex: 1 1 320px;
+}
+
+.liste-plats {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.plat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  align-items: center;
+  background: #fff;
+  border-radius: 6px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.plat .pastille {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--bois-okoume);
+  color: var(--ivoire);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--police-affiche);
+  font-size: 1.4rem;
+}
+
+.plat .texte-plat {
+  flex: 1 1 220px;
+}
+
+/* --- Pied de page (Flexbox) --- */
+footer.site-footer {
+  background: var(--bleu-nuit);
+  color: var(--ivoire);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.2rem 5%;
+}
+
+.footer-inner nav {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-inner a {
+  color: var(--or-savane);
+}
+
+/* --- Adaptation mobile --- */
+@media (max-width: 700px) {
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-texte {
+    text-align: left;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-inner nav {
+    justify-content: center;
+  }
+}
